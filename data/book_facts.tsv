@@ -1,0 +1,8 @@
+metric	value	unit	printed_page	where
+candidates_analysed	8337	count	21	Table 1-2 total row
+crorepati_candidates	2572	count	21	Table 1-2 total row; also p.364
+mps_analysed	543	count	21	Table 1-2 total row
+crorepati_mps	504	count	21	Table 1-2 total row
+avg_assets_per_candidate_cr	6.23	Rs crore	23	Chapter 1 summary
+win_chance_crorepati_pct	19.6	percent	23	Chapter 1 summary
+win_chance_under_1cr_pct	0.7	percent	23	Chapter 1 summary

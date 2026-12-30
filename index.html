@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The wealth of the 2024 Lok Sabha</title>
+<meta name="description" content="Self-declared assets of the 543 MPs elected in 2024, from ADR's analysis, with each MP's first affidavit on MyNeta and growth against inflation and the market.">
+<style>
+:root{
+  --color-bg:#f7f7f5;--color-panel:#ffffff;--color-fg:#191919;--color-fg-muted:#5f5f5f;--color-border-line:#e3e3e0;
+  --cds-border:#d9d9d6;--cds-chart-axis:#bdbdbd;--cds-chart-grid:#ececea;--cds-chart-muted:#a3a3a3;--cds-chart-reference:#8a8a8a;
+  --cds-text-secondary:#666666;--cds-surface-popover:#ffffff;--cds-shadow-popover:0 4px 16px rgba(0,0,0,.12);
+  --cds-dur-slow:500ms;--cds-ease-out:cubic-bezier(.2,.8,.2,1);
+  --cds-font-size-body:15px;--cds-font-size-caption:13px;--cds-font-size-heading:19px;--cds-font-weight-medium:600;
+  --cds-gap-lg:24px;--cds-gap-md:14px;--cds-pad-lg:20px;--cds-radius:10px;
+  --font-anthropic-serif:Georgia,"Times New Roman",serif;
+  --series-0:#257de0;--series-1:#ff2e7e;color-scheme:light
+}
+@media (prefers-color-scheme:dark){:root{
+  --color-bg:#121212;--color-panel:#1c1c1c;--color-fg:#efefef;--color-fg-muted:#a3a3a3;--color-border-line:#2e2e2e;
+  --cds-border:#3a3a3a;--cds-chart-axis:#555;--cds-chart-grid:#2a2a2a;--cds-chart-muted:#6e6e6e;--cds-chart-reference:#8f8f8f;
+  --cds-text-secondary:#9c9c9c;--cds-surface-popover:#242424;--cds-shadow-popover:0 4px 16px rgba(0,0,0,.5);
+  --series-0:#338ced;color-scheme:dark}}
+html,body{margin:0;background:var(--color-bg);color:var(--color-fg);font:var(--cds-font-size-body)/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:1100px;margin:0 auto;padding:clamp(12px,3vw,32px)}
+.dash-skeleton{opacity:.4}
+
+.lw{--ink:#06222e;--ice:#dff1f7;--hot:#ff2e7e;font-variant-numeric:tabular-nums}
+.lw *{box-sizing:border-box;min-width:0}
+.lw-hero{background:var(--ink);color:var(--ice);border-radius:var(--cds-radius);padding:clamp(18px,4vw,40px);margin-bottom:var(--cds-gap-lg)}
+.lw-hero h1{font-family:var(--font-anthropic-serif);font-weight:400;font-size:clamp(28px,4.6vw,50px);line-height:1.06;margin:0 0 12px;max-width:22ch}
+.lw-hero h1 b{color:var(--hot);font-weight:400}
+.lw-hero p{margin:0 0 20px;max-width:68ch;opacity:.9}
+.lw-duel{display:grid;gap:14px;margin-top:8px}
+.lw-duel .lab{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:var(--cds-font-size-body);margin-bottom:6px}
+.lw-duel .lab span:last-child{font-family:var(--font-anthropic-serif);font-size:clamp(20px,3vw,30px)}
+.lw-track{height:clamp(26px,4vw,40px);background:rgba(223,241,247,.12);border-radius:4px;overflow:hidden}
+.lw-fill{height:100%;width:0;border-radius:4px}
+.lw-fill.a{background:var(--hot)}.lw-fill.b{background:var(--ice)}
+.lw-src{font-size:var(--cds-font-size-caption);opacity:.75;margin-top:16px}
+.lw-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:var(--cds-gap-md);margin-bottom:var(--cds-gap-lg)}
+.lw-card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg)}
+.lw-kpi .v{font-family:var(--font-anthropic-serif);font-size:clamp(26px,3.2vw,36px);line-height:1.1}
+.lw-kpi .k{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);margin-top:4px}
+.lw h2{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);margin:0 0 6px}
+.lw .sub{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);margin:0 0 12px;max-width:80ch}
+.lw section{margin-bottom:var(--cds-gap-lg)}
+.lw-ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:10px}
+.lw-ctl input{font:inherit;font-size:16px;padding:8px 10px;border:1px solid var(--color-border-line);border-radius:var(--cds-radius);background:var(--color-bg);color:var(--color-fg);min-height:40px;flex:1 1 220px}
+.lw-ctl select{min-height:40px}
+.lw-legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:var(--cds-font-size-caption);margin:6px 0 10px;min-height:20px}
+.lw-legend i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.lw-box{position:relative;min-height:240px}
+.lw-box svg{display:block;width:100%}
+.lw-tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:6px;padding:8px 10px;font-size:var(--cds-font-size-caption);max-width:260px;z-index:5;line-height:1.4}
+.lw-tip b{display:block;font-size:var(--cds-font-size-body)}
+.lw-tip span{color:var(--cds-text-secondary)}
+.lw-axis text{fill:var(--cds-text-secondary);font-size:12px}
+.lw-axis line,.lw-axis path{stroke:var(--cds-chart-axis)}
+.lw-pairs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:var(--cds-gap-md)}
+.lw-pair h3{font-size:var(--cds-font-size-body);font-weight:var(--cds-font-weight-medium);margin:0 0 10px}
+.lw-row{display:grid;grid-template-columns:7.5em minmax(0,1fr) 5.5em;gap:8px;align-items:center;margin-bottom:8px;font-size:var(--cds-font-size-caption)}
+.lw-row .bar{height:14px;border-radius:3px;width:0}
+.lw-row .val{text-align:right;font-size:var(--cds-font-size-body)}
+.lw-figs{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:10px;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.lw-figs b{color:var(--color-fg);font-size:var(--cds-font-size-body);font-weight:var(--cds-font-weight-medium)}
+.lw-scroll{overflow-x:auto}
+.lw table{border-collapse:collapse;width:100%;font-size:var(--cds-font-size-caption)}
+.lw th,.lw td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--color-border-line);vertical-align:top}
+.lw th{color:var(--color-fg-muted);font-weight:var(--cds-font-weight-medium)}
+.lw td.n,.lw th.n{text-align:right;white-space:nowrap}
+.lw details{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.lw details summary{cursor:pointer;color:var(--color-fg);font-size:var(--cds-font-size-body)}
+.lw details li{margin-bottom:6px}
+@media (prefers-reduced-motion:no-preference){.lw-fill,.lw-row .bar{transition:width var(--cds-dur-slow) var(--cds-ease-out)}}
+.lw{--g-dec:#1b64be;--g-below:#519ced;--g-mid:var(--cds-chart-muted);--g-above:#f47230;--g-far:#a8400c}
+.lw-gkpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:var(--cds-gap-md);margin:4px 0 14px}
+.lw-gkpis .v{font-family:var(--font-anthropic-serif);font-size:clamp(22px,2.8vw,30px);line-height:1.1}
+.lw-gkpis .k{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);margin-top:2px}
+.lw-glegend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:var(--cds-font-size-caption);margin:4px 0 10px}
+.lw-glegend i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.lw-glegend .n{font-weight:var(--cds-font-weight-medium);margin-left:4px}
+.lw-curve-lab{font-size:11px;fill:var(--cds-text-secondary)}
+.lw-band{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.lw-band i{display:inline-block;width:9px;height:9px;border-radius:50%}
+.lw td a{color:inherit}
+.lw-caveat{border-left:3px solid var(--cds-chart-reference);padding:6px 10px;margin:10px 0 0;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);max-width:90ch}
+</style>
+</head>
+<body>
+<main>
+<div class="lw">
+
+<header class="lw-hero" id="hero" data-embeddable>
+  <h1>One MP declared more wealth than the <b data-draw="botk" class="dash-skeleton" data-source="summary" data-field="botk" data-row="0">—</b> least wealthy MPs combined</h1>
+  <p>Assets self-declared in election affidavits by the 543 Members of Parliament (MPs) elected to the 18th Lok Sabha in 2024, as compiled by the Association for Democratic Reforms (ADR).</p>
+  <div class="lw-duel" data-source="bands summary">
+    <div>
+      <div class="lab"><span data-draw="top1name" class="dash-skeleton" data-source="summary" data-field="top1_name" data-row="0">—</span><span>Rs <span data-draw="duela" data-source="bands" data-where="mode=richest" data-field="total_cr">—</span> crore</span></div>
+      <div class="lw-track"><div class="lw-fill a" data-draw="filla"></div></div>
+    </div>
+    <div>
+      <div class="lab"><span>The <span data-draw="botk2" data-source="summary" data-field="botk" data-row="0">—</span> MPs with the least declared assets, added together</span><span>Rs <span data-draw="duelb" data-source="bands" data-where="mode=bottomk" data-field="total_cr">—</span> crore</span></div>
+      <div class="lw-track"><div class="lw-fill b" data-draw="fillb"></div></div>
+    </div>
+  </div>
+  <div class="lw-src">Source: ADR, Lok Sabha Elections 2024 analysis, Table 4-25 "Full Asset Details of MPs", printed pages 416–437 (PDF pages 421–442). 1 crore = 10 million rupees.</div>
+</header>
+
+<div class="lw-kpis" id="kpis">
+  <div class="lw-card lw-kpi" id="kpi-total" data-embeddable><div class="v">Rs <span data-draw="ktotal" class="dash-skeleton" data-source="summary" data-field="total_cr" data-row="0">—</span> cr</div><div class="k">Total declared by all 543 seats</div></div>
+  <div class="lw-card lw-kpi" id="kpi-median" data-embeddable><div class="v">Rs <span data-draw="kmedian" class="dash-skeleton" data-source="summary" data-field="median_cr" data-row="0">—</span> cr</div><div class="k">Median MP (half declared less)</div></div>
+  <div class="lw-card lw-kpi" id="kpi-mean" data-embeddable><div class="v">Rs <span data-draw="kmean" class="dash-skeleton" data-source="summary" data-field="mean_cr" data-row="0">—</span> cr</div><div class="k">Average MP, pulled up by a few fortunes</div></div>
+  <div class="lw-card lw-kpi" id="kpi-crore" data-embeddable><div class="v"><span data-draw="kcrore" class="dash-skeleton" data-source="summary" data-field="crorepati" data-row="0">—</span> of 543</div><div class="k">MPs declaring Rs 1 crore or more (<span data-draw="kcrorepct" data-source="summary" data-field="crorepati_pct" data-row="0">—</span>%)</div></div>
+  <div class="lw-card lw-kpi" id="kpi-gini" data-embeddable><div class="v"><span data-draw="kgini" class="dash-skeleton" data-source="summary" data-field="gini" data-row="0">—</span></div><div class="k">Gini coefficient among MPs (0 = all equal, 1 = one holds all)</div></div>
+</div>
+
+<section class="lw-card" id="treemap-card" data-embeddable>
+  <h2>Every rectangle is one seat, sized by declared assets</h2>
+  <p class="sub">Pick a group to light it up, or type a name, constituency or state. Point at a rectangle for details.</p>
+  <div class="lw-ctl">
+    <select class="dash-select" id="lw-mode" aria-label="Highlight">
+      <option value="duel">Richest MP vs the least wealthy</option>
+      <option value="top10">Top 10 MPs</option>
+      <option value="bottomhalf">Bottom half of MPs</option>
+      <option value="party-BJP">Bharatiya Janata Party (BJP)</option>
+      <option value="party-INC">Indian National Congress (INC)</option>
+      <option value="party-TDP">Telugu Desam Party (TDP)</option>
+      <option value="party-SP">Samajwadi Party (SP)</option>
+      <option value="party-AITC">All India Trinamool Congress (AITC)</option>
+      <option value="party-DMK">Dravida Munnetra Kazhagam (DMK)</option>
+    </select>
+    <input id="lw-q" type="search" placeholder="Find an MP, constituency or state" aria-label="Find an MP, constituency or state">
+  </div>
+  <div class="lw-legend" data-draw="legend" data-source="bands"></div>
+  <div class="lw-box" data-draw="tree" data-source="mps"></div>
+</section>
+
+<section class="lw-card" id="curve-card" data-embeddable>
+  <h2>How fast the total piles up, counting from the richest MP down</h2>
+  <p class="sub">Each point is the share of all declared MP assets held by the richest k seats. The dashed line is what equal holdings would look like.</p>
+  <div class="lw-box" data-draw="curve" data-source="mps conc"></div>
+  <div class="lw-figs">
+    <span>Richest 1: <b data-draw="c1" data-source="conc" data-where="k=1" data-field="share_pct">—</b>%</span>
+    <span>Richest 5: <b data-draw="c5" data-source="conc" data-where="k=5" data-field="share_pct">—</b>%</span>
+    <span>Richest 10: <b data-draw="c10" data-source="conc" data-where="k=10" data-field="share_pct">—</b>%</span>
+    <span>Richest 50: <b data-draw="c50" data-source="conc" data-where="k=50" data-field="share_pct">—</b>%</span>
+    <span>Bottom half: <b data-draw="cbh" data-source="bands" data-where="mode=bottomhalf" data-field="share_pct">—</b>%</span>
+  </div>
+</section>
+
+<section class="lw-card" id="filter-card" data-embeddable>
+  <h2>Money narrows the field: crorepatis among candidates and among winners</h2>
+  <p class="sub">A crorepati declares Rs 1 crore or more. Candidate figures are ADR's own totals for all 8,337 candidates it analysed.</p>
+  <div class="lw-pairs" data-source="book_facts summary">
+    <div class="lw-pair">
+      <h3>Share who are crorepatis</h3>
+      <div class="lw-row"><span>Candidates</span><div class="bar" data-draw="b1" style="background:var(--cds-chart-muted)"></div><span class="val"><span data-draw="v1" data-source="summary" data-field="cand_crore_pct" data-row="0">—</span>%</span></div>
+      <div class="lw-row"><span>Winners</span><div class="bar" data-draw="b2"></div><span class="val"><span data-draw="v2" data-source="summary" data-field="crorepati_pct" data-row="0">—</span>%</span></div>
+    </div>
+    <div class="lw-pair">
+      <h3>Average declared assets</h3>
+      <div class="lw-row"><span>Candidates</span><div class="bar" data-draw="b3" style="background:var(--cds-chart-muted)"></div><span class="val">Rs <span data-draw="v3" data-source="book_facts" data-where="metric=avg_assets_per_candidate_cr" data-field="value">—</span> cr</span></div>
+      <div class="lw-row"><span>Winners</span><div class="bar" data-draw="b4"></div><span class="val">Rs <span data-draw="v4" data-source="summary" data-field="mean_cr" data-row="0">—</span> cr</span></div>
+    </div>
+    <div class="lw-pair">
+      <h3>Chance of winning (ADR)</h3>
+      <div class="lw-row"><span>Assets under Rs 1 crore</span><div class="bar" data-draw="b5" style="background:var(--cds-chart-muted)"></div><span class="val"><span data-draw="v5" data-source="book_facts" data-where="metric=win_chance_under_1cr_pct" data-field="value">—</span>%</span></div>
+      <div class="lw-row"><span>Crorepati</span><div class="bar" data-draw="b6"></div><span class="val"><span data-draw="v6" data-source="book_facts" data-where="metric=win_chance_crorepati_pct" data-field="value">—</span>%</span></div>
+    </div>
+  </div>
+  <p class="sub" style="margin-top:10px">Candidate averages and chances of winning are from the book's summary, printed page 23; counts from Table 1-2, page 21. The winners' average is worked out here from Table 4-25.</p>
+</section>
+
+<section class="lw-card" id="party-card" data-embeddable>
+  <h2>Within every party, a few fortunes sit far above the typical MP</h2>
+  <p class="sub">Each dot is one MP; the dark tick is the party's median. The scale is logarithmic: each step to the right is ten times more.</p>
+  <div class="lw-box" data-draw="strip" data-source="mps party"></div>
+  <div class="lw-scroll" style="margin-top:12px">
+    <table id="party-table" data-source="party" data-row-key="group">
+      <thead><tr><th data-field="group">Party</th><th class="n" data-field="seats">Seats</th><th class="n" data-field="total_cr">Total, Rs cr</th><th class="n" data-field="median_cr">Median, Rs cr</th><th class="n" data-field="mean_cr">Average, Rs cr</th></tr></thead>
+      <tbody data-draw="ptable"></tbody>
+    </table>
+  </div>
+  <p class="sub" style="margin-top:8px">JD(U) is Janata Dal (United). "All others" covers 35 smaller parties and 7 independents.</p>
+</section>
+
+<section class="lw-card" id="growth-card" data-embeddable>
+  <h2>From first affidavit to 2024: how fast declared assets grew</h2>
+  <p class="sub">For each MP, the earliest election affidavit on ADR's MyNeta database for the same person (Lok Sabha, state assembly, legislative council or by-election) is compared with the 2024 total. Entries come from MyNeta's own links between a person's affidavits and from a name search of every MP, matched on father's or spouse's name and age. Growth is the compound annual growth rate (CAGR), set against inflation and the stock market over the same years.</p>
+  <div class="lw-gkpis">
+    <div><div class="v"><span data-draw="gk_linked" data-source="growth_summary" data-field="linked" data-row="0">—</span> of 543</div><div class="k">MPs with an earlier affidavit on MyNeta</div></div>
+    <div><div class="v"><span data-draw="gk_median" data-source="growth_summary" data-field="median_cagr_pct" data-row="0">—</span>% a year</div><div class="k">Median CAGR, MPs with 5 or more years between affidavits</div></div>
+    <div><div class="v"><span data-draw="gk_over" data-source="growth_summary" data-field="over_market" data-row="0">—</span></div><div class="k">MPs whose declared assets grew at or above the market's 14.2% a year</div></div>
+  </div>
+  <div class="lw-glegend" data-draw="glegend" data-source="growth_bands"></div>
+  <div class="lw-box" data-draw="gscatter" data-source="growth_calc benchmarks"></div>
+  <p class="lw-caveat">Declared assets are self-reported in nomination affidavits and are not market values. Growth faster than the benchmarks can have lawful explanations, such as inheritance, business or professional income, marriage, revaluation of property, or a spouse's or family's assets being included. The bands describe a rate of change; they say nothing about how the assets were acquired.</p>
+</section>
+
+<section class="lw-card" id="table-card" data-embeddable>
+  <h2 data-draw="thead">—</h2>
+  <p class="sub">2024 totals as printed by ADR; first entries from MyNeta. Type in the search box above to list any MP, or change the order.</p>
+  <div class="lw-ctl">
+    <select id="lw-sort" aria-label="Order the table">
+      <option value="assets">Largest declared assets first</option>
+      <option value="fast">Fastest growth first (5+ years)</option>
+      <option value="slow">Slowest growth first (5+ years)</option>
+    </select>
+  </div>
+  <div class="lw-scroll">
+    <table id="mp-table" data-source="growth_calc" data-row-key="sno">
+      <thead><tr><th class="n" data-field="sno">Rank</th><th data-field="name">MP</th><th data-field="constituency">Constituency</th><th data-field="party">Party</th><th class="n" data-field="total">2024 declared, Rs</th><th data-field="first_label">First entry on MyNeta</th><th class="n" data-field="first_total">Declared then, Rs</th><th class="n" data-field="cagr_pct">Growth, % a year</th><th data-field="band">Band</th><th class="n" data-field="printed_page">ADR page</th></tr></thead>
+      <tbody data-draw="mptable"></tbody>
+    </table>
+  </div>
+</section>
+
+<details id="notes">
+  <summary>What these numbers are, and what they are not</summary>
+  <ul>
+    <li>Values are what each MP declared in the sworn affidavit filed with their nomination, as tabulated by ADR. They are self-declared and not audited; property is often listed at a value the candidate chose, which may differ from market value.</li>
+    <li>Totals are movable plus immovable assets. Liabilities are not subtracted, so this is gross declared assets, not net worth.</li>
+    <li>The unit is the seat, as in ADR's table. Rahul Gandhi won Wayanad and Rae Bareli and appears twice with the same figures, so the 543-seat total counts his assets twice.</li>
+    <li>ADR prints identical figures for Dimple Yadav and Akhilesh Yadav.</li>
+    <li>For 7 MPs (ranks 276, 292, 414, 478, 479, 501, 517) ADR marks a figure with an asterisk: the MP gave no total, and ADR added it up from the affidavit's details.</li>
+    <li>The median, average, Gini coefficient, shares and the 487 count are worked out on this page from Table 4-25; ADR does not print them. Sources lists each calculation.</li>
+    <li>First entry: the earliest election affidavit on ADR's MyNeta database (myneta.info) for the same person, read in December 2026. Two routes were used: MyNeta's own "Other Elections" links from each MP's 2024 page, and a name search of MyNeta for every MP whose first entry was 2024 or 2014 onwards (371 MPs). A search hit counts only when the father's or spouse's name matches and the declared ages fit the years between (within 2 years), or when MyNeta itself links the two. Hits that fail the age test are listed in the data file as possible but not used. Ministers' asset statements, Rajya Sabha records, local-body elections, entries without a year and entries that belong to a namesake or relative are left out.</li>
+    <li>MyNeta's records mostly start between 2003 and 2008 (Lok Sabha from 2004). Entries from 2006 or earlier are marked "Start of MyNeta records": those MPs may have contested before, and their true first affidavit is not on MyNeta. Name search also caps at about 50 results, so for very common names an older entry may have been missed.</li>
+    <li>Growth rule: CAGR = (2024 total ÷ first total)^(1 ÷ years) − 1. Bands: Declined (below 0%); Below inflation (below the inflation rate for the same years); Inflation to market (from inflation up to 14.2% a year); Above market (14.2% to 28.4%); Far above market (28.4% or more, twice the market rate). MPs whose first entry is from 2020 to 2023 are shown as "Window under 5 years" and not banded, because short spans make yearly rates swing widely.</li>
+    <li>Inflation benchmark: Cost Inflation Index (CII), Income Tax Department, Notification 70/2025 (2001-02 = 100, 2024-25 = 363); an election in year y uses the financial year starting that year. Market benchmark: Nifty 50 Total Return Index, 14.2% a year from 30 June 1999 to 15 December 2021 (NSE Indices, "25 Years Journey of Nifty50", page 3). One long-run market rate is used for every span; it is not matched year by year.</li>
+    <li>Both affidavits count gross assets of the candidate, spouse and dependants as declared, before liabilities. Rupee figures are not adjusted for inflation; the inflation band does that comparison.</li>
+  </ul>
+</details>
+
+</div>
+<footer class="lw-src" style="color:var(--color-fg-muted);margin-top:24px">Data: Association for Democratic Reforms (ADR), Lok Sabha Elections 2024 analysis, Table 4-25; MyNeta (myneta.info) affidavits; Income Tax Department Cost Inflation Index; NSE Indices. Figures are self-declared in nomination affidavits. See README for method and data files.</footer>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+<script>
+
+const dash = (() => {
+  const SRC = {mps: 'data/mp_assets.tsv', book_facts: 'data/book_facts.tsv', growth: 'data/first_entries.tsv', benchmarks: 'data/benchmarks.tsv'};
+  const raw = {}, calcs = {}, draws = {}, cache = {};
+  let state = 'loading';
+  const run = (name) => { for (const el of document.querySelectorAll(`[data-draw="${name}"]`)) { try { draws[name](el); } catch (e) { console.error(name, e); } } };
+  const api = {
+    colors: ['var(--series-0)', 'var(--series-1)', 'var(--g-above)', 'var(--g-dec)'],
+    calc: (id, o) => { calcs[id] = o; },
+    data: (id) => {
+      if (state !== 'ok') return {status: state, data: []};
+      if (raw[id]) return {status: 'ok', data: raw[id]};
+      const c = calcs[id];
+      if (!c) return {status: 'error', data: []};
+      if (!cache[id]) cache[id] = c.fn(...c.inputs.map((i) => api.data(i).data));
+      return {status: 'ok', data: cache[id]};
+    },
+    draw: (name, fn) => { if (fn) { draws[name] = fn; run(name); } else run(name); },
+    redrawAll: () => { for (const n in draws) run(n); }
+  };
+  Promise.all(Object.entries(SRC).map(([id, url]) => d3.tsv(url).then((rows) => { raw[id] = rows.map((r) => { const o = {}; for (const k in r) o[k] = r[k] === '' ? null : r[k]; return o; }); })))
+    .then(() => { state = 'ok'; api.redrawAll(); })
+    .catch((e) => { console.error(e); state = 'error'; api.redrawAll(); });
+  let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(api.redrawAll, 200); });
+  return api;
+})();
+
+
+{
+const cr = (rs) => +rs / 1e7;
+const fmt0 = d3.format(',.0f'), fmt1 = d3.format(',.1f'), fmt2 = d3.format(',.2f');
+const inr = (v) => (+v).toLocaleString('en-IN');
+const crTxt = (rs) => { const c = cr(rs); return c >= 100 ? fmt0(c) : c >= 1 ? fmt2(c) : fmt2(c); };
+const num = (r) => ({...r, sno: +r.sno, age: +r.age, movable: +r.movable, immovable: +r.immovable, total: +r.total, printed_page: +r.printed_page});
+const MAIN = ['BJP', 'INC', 'SP', 'AITC', 'DMK', 'TDP', 'JD(U)'];
+const LABEL = {BJP: 'BJP', INC: 'INC', SP: 'SP', AITC: 'AITC', DMK: 'DMK', TDP: 'TDP', 'JD(U)': 'JD(U)'};
+
+dash.calc('summary', {
+  title: 'Headline figures',
+  description: 'Totals, median, average, crorepati count and Gini coefficient across the 543 seats in Table 4-25, plus the candidate crorepati share from Table 1-2.',
+  inputs: ['mps', 'book_facts'],
+  fn: (mps, book_facts) => {
+    const t = mps.map((r) => +r.total).sort((a, b) => a - b);
+    const n = t.length, S = d3.sum(t);
+    if (!n) return [];
+    let acc = 0, k = 0;
+    const top = t[n - 1];
+    while (k < n && acc + t[k] < top) { acc += t[k]; k++; }
+    const gini = d3.sum(t, (x, i) => (2 * (i + 1) - n - 1) * x) / (n * S);
+    const richest = mps.find((r) => +r.total === top);
+    const f = (m) => +(book_facts.find((b) => b.metric === m) || {}).value;
+    return [{
+      seats: n,
+      total_cr: Math.round(S / 1e7),
+      mean_cr: +(S / n / 1e7).toFixed(2),
+      median_cr: +(d3.median(t) / 1e7).toFixed(2),
+      crorepati: t.filter((x) => x >= 1e7).length,
+      crorepati_pct: +(t.filter((x) => x >= 1e7).length / n * 100).toFixed(1),
+      botk: k,
+      gini: +gini.toFixed(2),
+      top1_name: richest.name + ' (' + richest.party + ', ' + richest.constituency + ')',
+      cand_crore_pct: +(f('crorepati_candidates') / f('candidates_analysed') * 100).toFixed(1)
+    }];
+  }
+});
+
+dash.calc('bands', {
+  title: 'Highlighted groups',
+  description: 'Number of seats, total declared assets (Rs crore) and share of the all-seat total for each group the treemap can highlight.',
+  inputs: ['mps'],
+  fn: (mps) => {
+    const rows = mps.map((r) => ({sno: +r.sno, party: r.party, total: +r.total})).sort((a, b) => b.total - a.total);
+    const n = rows.length, S = d3.sum(rows, (r) => r.total);
+    if (!n) return [];
+    const top = rows[0].total;
+    const asc = rows.slice().reverse();
+    let acc = 0, k = 0;
+    while (k < n && acc + asc[k].total < top) { acc += asc[k].total; k++; }
+    const grp = (mode, label, set) => ({mode, label, count: set.length, total_cr: Math.round(d3.sum(set, (r) => r.total) / 1e7), share_pct: +(d3.sum(set, (r) => r.total) / S * 100).toFixed(1)});
+    const out = [
+      grp('richest', 'Richest MP', rows.slice(0, 1)),
+      grp('bottomk', 'Least wealthy MPs, combined', asc.slice(0, k)),
+      grp('top10', 'Top 10 MPs', rows.slice(0, 10)),
+      grp('bottomhalf', 'Bottom half of MPs', asc.slice(0, Math.ceil(n / 2)))
+    ];
+    for (const p of ['BJP', 'INC', 'TDP', 'SP', 'AITC', 'DMK']) out.push(grp('party-' + p, p, rows.filter((r) => r.party === p)));
+    return out;
+  }
+});
+
+dash.calc('conc', {
+  title: 'Share held by the richest seats',
+  description: 'Share of the all-seat total declared by the richest 1, 5, 10, 50 and 100 seats.',
+  inputs: ['mps'],
+  fn: (mps) => {
+    const t = mps.map((r) => +r.total).sort((a, b) => b - a), S = d3.sum(t);
+    if (!t.length) return [];
+    return [1, 5, 10, 50, 100].map((k) => ({k, share_pct: +(d3.sum(t.slice(0, k)) / S * 100).toFixed(1)}));
+  }
+});
+
+dash.calc('party', {
+  title: 'Party summary',
+  description: 'Seats, total, median and average declared assets (Rs crore) for the seven largest parties and all others combined.',
+  inputs: ['mps'],
+  fn: (mps) => {
+    const g = d3.group(mps, (r) => MAIN.includes(r.party) ? r.party : 'All others');
+    return [...MAIN, 'All others'].filter((p) => g.has(p)).map((p) => {
+      const v = g.get(p).map((r) => +r.total);
+      return {group: p, seats: v.length, total_cr: Math.round(d3.sum(v) / 1e7), median_cr: +(d3.median(v) / 1e7).toFixed(2), mean_cr: +(d3.mean(v) / 1e7).toFixed(2)};
+    });
+  }
+});
+
+
+const BANDS = [
+  {band: 'Declined', color: 'var(--g-dec)'},
+  {band: 'Below inflation', color: 'var(--g-below)'},
+  {band: 'Inflation to market', color: 'var(--g-mid)'},
+  {band: 'Above market', color: 'var(--g-above)'},
+  {band: 'Far above market', color: 'var(--g-far)'},
+  {band: 'Window under 5 years', color: null},
+  {band: 'First affidavit in 2024', color: null}
+];
+const BCOL = Object.fromEntries(BANDS.map((b) => [b.band, b.color]));
+const bench = (rows) => {
+  const cii = new Map(rows.filter((r) => r.kind === 'cii').map((r) => [+r.year, +r.value]));
+  const m = rows.find((r) => r.kind === 'market_cagr_pct');
+  return {cii, market: m ? +m.value / 100 : NaN};
+};
+
+dash.calc('growth_calc', {
+  title: 'Growth from first affidavit',
+  description: 'Joins each seat in Table 4-25 to its earliest MyNeta-linked affidavit, works out the compound annual growth rate (CAGR) and the inflation rate over the same years from the Cost Inflation Index, and assigns a band: Declined, Below inflation, Inflation to market (up to the Nifty 50 Total Return rate), Above market (up to twice that rate) or Far above market. First entries from 2020 to 2023 are not banded.',
+  inputs: ['mps', 'growth', 'benchmarks'],
+  fn: (mps, growth, benchmarks) => {
+    const {cii, market} = bench(benchmarks);
+    const g = new Map(growth.map((r) => [+r.sno, r]));
+    return mps.map((m) => {
+      const r = num(m), f = g.get(r.sno) || {};
+      const fy = +f.first_year, ft = +f.first_total, n = 2024 - fy;
+      let cagr = null, infl = null, band;
+      if (!fy) band = 'First affidavit in 2024';
+      else if (n <= 0) band = 'First affidavit in 2024';
+      else {
+        cagr = ft > 0 ? Math.pow(r.total / ft, 1 / n) - 1 : null;
+        infl = cii.has(fy) && cii.has(2024) ? Math.pow(cii.get(2024) / cii.get(fy), 1 / n) - 1 : null;
+        if (n < 5) band = 'Window under 5 years';
+        else if (cagr == null || infl == null) band = 'First affidavit in 2024';
+        else band = cagr < 0 ? 'Declined' : cagr < infl ? 'Below inflation' : cagr < market ? 'Inflation to market' : cagr < 2 * market ? 'Above market' : 'Far above market';
+      }
+      return {sno: r.sno, name: r.name, state: r.state, constituency: r.constituency, party: r.party, total: r.total, printed_page: r.printed_page,
+        first_year: fy || null, first_label: f.first_label || '', first_total: ft || null, years: fy ? n : null,
+        multiple: cagr == null ? null : +(r.total / ft).toFixed(2), cagr_pct: cagr == null ? null : +(cagr * 100).toFixed(1),
+        inflation_pct: infl == null ? null : +(infl * 100).toFixed(1), band, myneta_url: f.myneta_url || '', floor: f.before_myneta_floor === 'yes', method: f.method || '', possible_earlier: f.possible_earlier || ''};
+    });
+  }
+});
+
+dash.calc('growth_bands', {
+  title: 'MPs per growth band',
+  description: 'Counts the seats in each growth band from the growth calculation.',
+  inputs: ['growth_calc'],
+  fn: (rows) => BANDS.map((b, i) => ({band: b.band, order: i, count: rows.filter((r) => r.band === b.band).length}))
+});
+
+dash.calc('growth_summary', {
+  title: 'Growth headline figures',
+  description: 'Seats with an earlier affidavit on MyNeta, the median CAGR among seats with 5 or more years between affidavits, and how many of those are in the Above market or Far above market band.',
+  inputs: ['growth_calc', 'benchmarks'],
+  fn: (rows, benchmarks) => {
+    const {market} = bench(benchmarks);
+    const five = rows.filter((r) => r.years >= 5 && r.cagr_pct != null);
+    return [{linked: rows.filter((r) => r.years > 0).length, banded: five.length,
+      median_cagr_pct: five.length ? +d3.median(five, (r) => r.cagr_pct).toFixed(1) : null,
+      over_market: five.filter((r) => r.band === 'Above market' || r.band === 'Far above market').length}];
+  }
+});
+
+const S0 = window.lwState = {mode: 'duel', q: '', sort: 'assets'};
+const one = (id, field, fmt) => (el) => {
+  const d = dash.data(id);
+  el.classList.toggle('dash-skeleton', d.status === 'loading');
+  el.textContent = d.status === 'ok' && d.data[0] ? (fmt ? fmt(d.data[0][field]) : d.data[0][field]) : '—';
+};
+const band = (mode, field, fmt) => (el) => {
+  const d = dash.data('bands');
+  const r = d.status === 'ok' ? d.data.find((x) => x.mode === mode) : null;
+  el.textContent = r ? (fmt ? fmt(r[field]) : r[field]) : '—';
+};
+dash.draw('botk', one('summary', 'botk'));
+dash.draw('botk2', one('summary', 'botk'));
+dash.draw('top1name', one('summary', 'top1_name'));
+dash.draw('duela', band('richest', 'total_cr', fmt0));
+dash.draw('duelb', band('bottomk', 'total_cr', fmt0));
+const fillW = (which) => (el) => {
+  const d = dash.data('bands');
+  if (d.status !== 'ok') { el.style.width = '0'; return; }
+  const a = d.data.find((x) => x.mode === 'richest'), b = d.data.find((x) => x.mode === 'bottomk');
+  const m = Math.max(a.total_cr, b.total_cr);
+  el.style.width = ((which === 'a' ? a.total_cr : b.total_cr) / m * 100) + '%';
+};
+dash.draw('filla', fillW('a'));
+dash.draw('fillb', fillW('b'));
+dash.draw('ktotal', one('summary', 'total_cr', fmt0));
+dash.draw('kmedian', one('summary', 'median_cr', fmt2));
+dash.draw('kmean', one('summary', 'mean_cr', fmt2));
+dash.draw('kcrore', one('summary', 'crorepati'));
+dash.draw('kcrorepct', one('summary', 'crorepati_pct'));
+dash.draw('kgini', one('summary', 'gini', fmt2));
+dash.draw('cbh', band('bottomhalf', 'share_pct'));
+for (const k of [1, 5, 10, 50]) dash.draw('c' + k, (el) => {
+  const d = dash.data('conc');
+  const r = d.status === 'ok' ? d.data.find((x) => +x.k === k) : null;
+  el.textContent = r ? r.share_pct : '—';
+});
+
+// candidate vs winner bars
+const fact = (m) => { const d = dash.data('book_facts'); const r = d.status === 'ok' ? d.data.find((x) => x.metric === m) : null; return r ? +r.value : null; };
+const summ = (f) => { const d = dash.data('summary'); return d.status === 'ok' && d.data[0] ? +d.data[0][f] : null; };
+const pairs = {
+  b1: () => [summ('cand_crore_pct'), 100], b2: () => [summ('crorepati_pct'), 100],
+  b3: () => [fact('avg_assets_per_candidate_cr'), summ('mean_cr')], b4: () => [summ('mean_cr'), summ('mean_cr')],
+  b5: () => [fact('win_chance_under_1cr_pct'), fact('win_chance_crorepati_pct')], b6: () => [fact('win_chance_crorepati_pct'), fact('win_chance_crorepati_pct')]
+};
+for (const id in pairs) dash.draw(id, (el) => {
+  const [v, m] = pairs[id]();
+  if (!(id === 'b1' || id === 'b3' || id === 'b5')) el.style.background = dash.colors[0];
+  el.style.width = v != null && m ? Math.max(v / m * 100, 0.8) + '%' : '0';
+});
+dash.draw('v1', one('summary', 'cand_crore_pct'));
+dash.draw('v2', one('summary', 'crorepati_pct'));
+dash.draw('v4', one('summary', 'mean_cr', fmt2));
+for (const [id, m] of [['v3', 'avg_assets_per_candidate_cr'], ['v5', 'win_chance_under_1cr_pct'], ['v6', 'win_chance_crorepati_pct']]) dash.draw(id, (el) => {
+  const v = fact(m); el.textContent = v == null ? '—' : v;
+});
+
+// highlight logic
+const inMode = (r, rows, mode, k) => {
+  if (mode === 'duel') return r.sno === 1 ? 'a' : r.sno > rows.length - k ? 'b' : null;
+  if (mode === 'top10') return r.sno <= 10 ? 'b' : null;
+  if (mode === 'bottomhalf') return r.sno > rows.length - Math.ceil(rows.length / 2) ? 'b' : null;
+  if (mode.startsWith('party-')) return r.party === mode.slice(6) ? 'b' : null;
+  return null;
+};
+const matchQ = (r, q) => q && (r.name + ' ' + r.constituency + ' ' + r.state).toLowerCase().includes(q);
+
+const tipShow = (box, tip, ev, r, rank) => {
+  tip.replaceChildren();
+  const b = document.createElement('b'); b.textContent = r.name; tip.append(b);
+  const lines = [r.constituency + ', ' + r.state, r.party, 'Rank ' + r.sno + ' of 543', 'Total: Rs ' + crTxt(r.total) + ' crore', 'Movable Rs ' + crTxt(r.movable) + ' cr, immovable Rs ' + crTxt(r.immovable) + ' cr', 'ADR page ' + r.printed_page];
+  lines.forEach((t, i) => { const s = document.createElement('div'); if (i !== 3) s.style.color = 'var(--cds-text-secondary)'; s.textContent = t; tip.append(s); });
+  tip.hidden = false;
+  const bb = box.getBoundingClientRect();
+  let x = ev.clientX - bb.left + 14, y = ev.clientY - bb.top + 14;
+  if (x + 260 > bb.width) x = Math.max(4, ev.clientX - bb.left - 270);
+  tip.style.left = x + 'px'; tip.style.top = y + 'px';
+};
+
+dash.draw('tree', (el) => {
+  const d = dash.data('mps'), sm = dash.data('summary');
+  el.replaceChildren();
+  if (d.status !== 'ok') { el.textContent = d.status === 'error' ? 'The MP table failed to load.' : '—'; return; }
+  const rows = d.data.map(num).sort((a, b) => a.sno - b.sno);
+  const k = sm.status === 'ok' && sm.data[0] ? +sm.data[0].botk : 0;
+  const W = el.clientWidth || 600, H = Math.round(Math.min(Math.max(W * 0.62, 320), 620));
+  const root = d3.hierarchy({children: rows}).sum((r) => r.total || 0).sort((a, b) => b.value - a.value);
+  d3.treemap().size([W, H]).paddingInner(1).tile(d3.treemapSquarify.ratio(1.2))(root);
+  const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img').attr('aria-label', 'Treemap of 543 Lok Sabha seats sized by declared assets');
+  const q = S0.q.trim().toLowerCase();
+  const fillOf = (r) => { const m = inMode(r, rows, S0.mode, k); return m === 'a' ? dash.colors[1] : m === 'b' ? dash.colors[0] : 'var(--cds-chart-muted)'; };
+  const g = svg.selectAll('g').data(root.leaves()).join('g').attr('transform', (n) => `translate(${n.x0},${n.y0})`);
+  g.append('rect').attr('width', (n) => Math.max(0, n.x1 - n.x0)).attr('height', (n) => Math.max(0, n.y1 - n.y0))
+    .style('fill', (n) => fillOf(n.data)).style('opacity', (n) => q && !matchQ(n.data, q) ? 0.35 : 1)
+    .style('stroke', (n) => q && matchQ(n.data, q) ? 'var(--color-fg)' : 'none').style('stroke-width', 2);
+  g.filter((n) => n.x1 - n.x0 > 90 && n.y1 - n.y0 > 36).each(function (n) {
+    const t = d3.select(this).append('text').attr('x', 6).attr('y', 16).style('font-size', '12px').style('pointer-events', 'none').style('fill', inMode(n.data, rows, S0.mode, k) ? '#fff' : 'var(--color-fg)');
+    t.append('tspan').text(n.data.name.length > 26 ? n.data.name.slice(0, 25) + '…' : n.data.name).style('font-weight', 600);
+    t.append('tspan').attr('x', 6).attr('dy', 15).text('Rs ' + crTxt(n.data.total) + ' cr');
+  });
+  const tip = document.createElement('div'); tip.className = 'lw-tip'; tip.hidden = true; el.append(tip);
+  g.on('pointermove', (ev, n) => tipShow(el, tip, ev, n.data)).on('pointerleave', () => { tip.hidden = true; });
+});
+
+dash.draw('legend', (el) => {
+  const d = dash.data('bands');
+  el.replaceChildren();
+  if (d.status !== 'ok') { el.textContent = '—'; return; }
+  const item = (color, mode) => {
+    const r = d.data.find((x) => x.mode === mode); if (!r) return;
+    const s = document.createElement('span');
+    const i = document.createElement('i'); i.style.background = color; s.append(i);
+    const lab = document.createElement('span'); lab.textContent = r.label + ' (' + r.count + '): Rs '; s.append(lab);
+    const v = document.createElement('b'); v.dataset.source = 'bands'; v.dataset.where = 'mode=' + encodeURIComponent(mode); v.dataset.field = 'total_cr'; v.textContent = fmt0(r.total_cr); s.append(v);
+    const mid = document.createElement('span'); mid.textContent = ' crore, '; s.append(mid);
+    const p = document.createElement('b'); p.dataset.source = 'bands'; p.dataset.where = 'mode=' + encodeURIComponent(mode); p.dataset.field = 'share_pct'; p.textContent = r.share_pct; s.append(p);
+    const end = document.createElement('span'); end.textContent = '% of all'; s.append(end);
+    el.append(s);
+  };
+  if (S0.mode === 'duel') { item(dash.colors[1], 'richest'); item(dash.colors[0], 'bottomk'); }
+  else item(dash.colors[0], S0.mode);
+});
+
+dash.draw('curve', (el) => {
+  const d = dash.data('mps'), c = dash.data('conc');
+  el.replaceChildren();
+  if (d.status !== 'ok') { el.textContent = d.status === 'error' ? 'The MP table failed to load.' : '—'; return; }
+  const t = d.data.map((r) => +r.total).sort((a, b) => b - a), S = d3.sum(t);
+  let acc = 0; const pts = [{k: 0, s: 0}].concat(t.map((v, i) => ({k: i + 1, s: (acc += v) / S * 100})));
+  const W = el.clientWidth || 600, H = 300, m = {l: 44, r: 16, t: 12, b: 34};
+  const x = d3.scaleLinear().domain([0, t.length]).range([m.l, W - m.r]);
+  const y = d3.scaleLinear().domain([0, 100]).range([H - m.b, m.t]);
+  const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img').attr('aria-label', 'Cumulative share of declared MP assets, counting from the richest seat');
+  svg.append('g').attr('class', 'lw-axis').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(Math.max(3, Math.floor(W / 110))));
+  svg.append('g').attr('class', 'lw-axis').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickFormat((v) => v + '%'));
+  svg.append('text').attr('x', W - m.r).attr('y', H - 4).attr('text-anchor', 'end').style('font-size', '12px').style('fill', 'var(--cds-text-secondary)').text('Number of seats, richest first');
+  svg.append('line').attr('x1', x(0)).attr('y1', y(0)).attr('x2', x(t.length)).attr('y2', y(100)).style('stroke', 'var(--cds-chart-reference)').style('stroke-dasharray', '4 4');
+  svg.append('path').datum(pts).attr('d', d3.line().x((p) => x(p.k)).y((p) => y(p.s))).style('fill', 'none').style('stroke', dash.colors[0]).style('stroke-width', 2);
+  if (c.status === 'ok') svg.selectAll('circle.k').data(c.data.filter((r) => +r.k <= 50)).join('circle').attr('cx', (r) => x(+r.k)).attr('cy', (r) => y(+r.share_pct)).attr('r', 4.5).style('fill', dash.colors[0]).style('stroke', 'var(--color-panel)').style('stroke-width', 2);
+  const dot = svg.append('circle').attr('r', 5).style('fill', 'var(--color-fg)').attr('visibility', 'hidden');
+  const tip = document.createElement('div'); tip.className = 'lw-tip'; tip.hidden = true; el.append(tip);
+  svg.append('rect').attr('x', m.l).attr('y', m.t).attr('width', W - m.l - m.r).attr('height', H - m.t - m.b).style('fill', 'transparent')
+    .on('pointermove', (ev) => {
+      const [px] = d3.pointer(ev); const k = Math.max(1, Math.min(t.length, Math.round(x.invert(px)))); const p = pts[k];
+      dot.attr('cx', x(k)).attr('cy', y(p.s)).attr('visibility', 'visible');
+      tip.textContent = 'Richest ' + k + ' seat' + (k > 1 ? 's' : '') + ' hold ' + fmt1(p.s) + '% of the total';
+      tip.hidden = false; tip.style.left = Math.min(x(k) + 10, W - 230) + 'px'; tip.style.top = Math.max(0, y(p.s) - 40) + 'px';
+    })
+    .on('pointerleave', () => { tip.hidden = true; dot.attr('visibility', 'hidden'); });
+});
+
+dash.draw('strip', (el) => {
+  const d = dash.data('mps'), p = dash.data('party');
+  el.replaceChildren();
+  if (d.status !== 'ok') { el.textContent = d.status === 'error' ? 'The MP table failed to load.' : '—'; return; }
+  const rows = d.data.map(num);
+  const groups = [...MAIN, 'All others'];
+  const W = el.clientWidth || 600, rowH = 34, m = {l: 78, r: 14, t: 6, b: 30}, H = m.t + m.b + rowH * groups.length;
+  const x = d3.scaleLog().domain([5e5, 6e10]).range([m.l, W - m.r]).clamp(true);
+  const y = d3.scaleBand().domain(groups).range([m.t, H - m.b]);
+  const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img').attr('aria-label', 'Declared assets of each MP by party, on a logarithmic scale');
+  const ticks = [1e6, 1e7, 1e8, 1e9, 1e10].filter((v, i) => W > 420 || i % 2 === 0);
+  svg.append('g').attr('class', 'lw-axis').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).tickValues(ticks).tickFormat((v) => v < 1e7 ? 'Rs 10 lakh' : 'Rs ' + fmt0(v / 1e7) + ' cr'));
+  svg.append('g').attr('class', 'lw-axis').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).tickSize(0)).select('.domain').remove();
+  svg.selectAll('line.grid').data(ticks).join('line').attr('x1', (v) => x(v)).attr('x2', (v) => x(v)).attr('y1', m.t).attr('y2', H - m.b).style('stroke', 'var(--cds-chart-grid)');
+  const gOf = (r) => MAIN.includes(r.party) ? r.party : 'All others';
+  const jit = (r) => ((r.sno * 9301 + 49297) % 233280) / 233280 - 0.5;
+  svg.selectAll('circle.m').data(rows).join('circle').attr('cx', (r) => x(r.total)).attr('cy', (r) => y(gOf(r)) + rowH / 2 + jit(r) * (rowH - 12)).attr('r', 3.2)
+    .style('fill', dash.colors[0]).style('opacity', 0.55);
+  if (p.status === 'ok') svg.selectAll('line.med').data(p.data).join('line').attr('x1', (r) => x(r.median_cr * 1e7)).attr('x2', (r) => x(r.median_cr * 1e7)).attr('y1', (r) => y(r.group) + 4).attr('y2', (r) => y(r.group) + rowH - 4).style('stroke', 'var(--color-fg)').style('stroke-width', 3);
+  const tip = document.createElement('div'); tip.className = 'lw-tip'; tip.hidden = true; el.append(tip);
+  const ring = svg.append('circle').attr('r', 6).style('fill', 'none').style('stroke', 'var(--color-fg)').style('stroke-width', 2).attr('visibility', 'hidden');
+  svg.on('pointermove', (ev) => {
+    const [px, py] = d3.pointer(ev);
+    let best = null, bd = 400;
+    for (const r of rows) { const cx = x(r.total), cy = y(gOf(r)) + rowH / 2 + jit(r) * (rowH - 12); const dd = (cx - px) ** 2 + (cy - py) ** 2; if (dd < bd) { bd = dd; best = [r, cx, cy]; } }
+    if (!best) { tip.hidden = true; ring.attr('visibility', 'hidden'); return; }
+    ring.attr('cx', best[1]).attr('cy', best[2]).attr('visibility', 'visible');
+    tipShow(el, tip, ev, best[0]);
+  }).on('pointerleave', () => { tip.hidden = true; ring.attr('visibility', 'hidden'); });
+});
+
+dash.draw('ptable', (el) => {
+  const d = dash.data('party');
+  el.replaceChildren();
+  if (d.status !== 'ok') return;
+  for (const r of d.data) {
+    const tr = document.createElement('tr');
+    for (const [v, n] of [[r.group, 0], [r.seats, 1], [fmt0(r.total_cr), 1], [fmt2(r.median_cr), 1], [fmt2(r.mean_cr), 1]]) { const td = document.createElement('td'); if (n) td.className = 'n'; td.textContent = v; tr.append(td); }
+    el.append(tr);
+  }
+});
+
+
+dash.draw('gk_linked', one('growth_summary', 'linked'));
+dash.draw('gk_median', one('growth_summary', 'median_cagr_pct', fmt1));
+dash.draw('gk_over', (el) => {
+  const d = dash.data('growth_summary');
+  const r = d.status === 'ok' ? d.data[0] : null;
+  el.textContent = r ? r.over_market + ' of ' + r.banded : '—';
+});
+dash.draw('glegend', (el) => {
+  const d = dash.data('growth_bands');
+  el.replaceChildren();
+  if (d.status !== 'ok') return;
+  for (const b of d.data) {
+    const s = document.createElement('span');
+    const i = document.createElement('i');
+    if (BCOL[b.band]) i.style.background = BCOL[b.band]; else { i.style.background = 'transparent'; i.style.border = '1.5px solid var(--cds-chart-muted)'; }
+    const n = document.createElement('span'); n.className = 'n'; n.textContent = b.count;
+    s.append(i, document.createTextNode(b.band), n);
+    el.append(s);
+  }
+  const note = document.createElement('span');
+  note.style.color = 'var(--color-fg-muted)';
+  note.textContent = 'Hollow: not plotted';
+  el.append(note);
+});
+
+const gtip = (box, tip, ev, r) => {
+  tip.replaceChildren();
+  const b = document.createElement('b'); b.textContent = r.name; tip.append(b);
+  const lines = [r.constituency + ', ' + r.state + ' · ' + r.party,
+    'First entry: ' + r.first_label + ', Rs ' + crTxt(r.first_total) + ' cr' + (r.floor ? ' (start of MyNeta records)' : ''),
+    '2024: Rs ' + crTxt(r.total) + ' cr (' + (r.multiple >= 10 ? fmt0(r.multiple) : fmt1(r.multiple)) + ' times)',
+    'Growth ' + fmt1(r.cagr_pct) + '% a year; inflation ' + fmt1(r.inflation_pct) + '% a year',
+    r.band];
+  lines.forEach((t, i) => { const s = document.createElement('div'); if (i !== 3) s.style.color = 'var(--cds-text-secondary)'; s.textContent = t; tip.append(s); });
+  tip.hidden = false;
+  const bb = box.getBoundingClientRect();
+  let x = ev.clientX - bb.left + 14, y = ev.clientY - bb.top + 14;
+  if (x + 260 > bb.width) x = Math.max(4, ev.clientX - bb.left - 270);
+  tip.style.left = x + 'px'; tip.style.top = y + 'px';
+};
+
+dash.draw('gscatter', (el) => {
+  const d = dash.data('growth_calc'), bm = dash.data('benchmarks');
+  el.replaceChildren();
+  if (d.status !== 'ok' || bm.status !== 'ok') { el.textContent = d.status === 'error' || bm.status === 'error' ? 'The growth data failed to load.' : '—'; return; }
+  const {cii, market} = bench(bm.data);
+  const pts = d.data.filter((r) => r.years >= 5 && r.multiple > 0 && BCOL[r.band]);
+  const W = Math.max(320, el.clientWidth || 640), H = Math.round(Math.min(460, Math.max(320, W * 0.62)));
+  const m = {t: 14, r: W < 520 ? 58 : 118, b: 40, l: 52};
+  const xmax = d3.max(pts, (r) => r.years) || 20;
+  const x = d3.scaleLinear().domain([4.4, xmax + 0.6]).range([m.l, W - m.r]);
+  const ylo = Math.min(0.25, d3.min(pts, (r) => r.multiple)), yhi = Math.max(500, d3.max(pts, (r) => r.multiple));
+  const y = d3.scaleLog().domain([ylo, yhi]).range([H - m.b, m.t]).nice();
+  const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img')
+    .attr('aria-label', 'Scatter of growth in declared assets against years since first affidavit, with inflation and market reference curves');
+  const yt = [0.25, 0.5, 1, 2, 5, 10, 20, 50, 100, 200, 500].filter((v) => v >= y.domain()[0] && v <= y.domain()[1]);
+  svg.append('g').selectAll('line').data(yt).join('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y).attr('y2', y).attr('stroke', 'var(--cds-chart-grid)');
+  svg.append('g').attr('class', 'lw-axis').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).tickValues(yt).tickFormat((v) => v + '×').tickSize(0).tickPadding(8)).call((g) => g.select('.domain').remove());
+  svg.append('g').attr('class', 'lw-axis').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).tickValues(d3.range(5, xmax + 1, W < 520 ? 5 : 1).filter((v) => v === 5 || v % 5 === 0 || W >= 520)).tickFormat(d3.format('d')).tickSizeOuter(0));
+  svg.append('text').attr('class', 'lw-curve-lab').attr('x', m.l).attr('y', H - 6).text('Years from first affidavit to 2024');
+  svg.append('text').attr('class', 'lw-curve-lab').attr('x', 4).attr('y', m.t + 2).attr('dominant-baseline', 'hanging').text('2024 ÷ first');
+  const yrs = d3.range(5, xmax + 1);
+  const curves = [
+    {k: 'Same as first (0%)', f: () => 1, dash: '2 3'},
+    {k: 'Inflation (CII)', f: (n) => cii.get(2024) / cii.get(2024 - n), dash: '5 3'},
+    {k: 'Market ' + fmt1(market * 100) + '%', f: (n) => Math.pow(1 + market, n), dash: null},
+    {k: 'Twice market ' + fmt1(market * 200) + '%', f: (n) => Math.pow(1 + 2 * market, n), dash: '1 0'}
+  ];
+  for (const c of curves) {
+    const ys = yrs.filter((n) => isFinite(c.f(n)));
+    const p = svg.append('path').attr('fill', 'none').attr('stroke', 'var(--cds-chart-reference)').attr('stroke-width', c.k.startsWith('Twice') ? 1.5 : 2)
+      .attr('d', d3.line().x((n) => x(n)).y((n) => y(Math.min(yhi, c.f(n))))(ys));
+    if (c.dash) p.attr('stroke-dasharray', c.dash);
+    const last = ys[ys.length - 1], v = c.f(last);
+    if (v <= y.domain()[1]) svg.append('text').attr('class', 'lw-curve-lab').attr('x', x(last) + 8).attr('y', y(v)).attr('dominant-baseline', 'middle').text(W < 520 ? c.k.split(' ')[0] : c.k);
+  }
+  const q = S0.q.trim().toLowerCase();
+  const jit = (s) => ((s * 9301 + 49297) % 233280) / 233280 - 0.5;
+  const dots = svg.append('g').selectAll('circle').data(pts).join('circle')
+    .attr('cx', (r) => x(r.years + jit(r.sno) * 0.7)).attr('cy', (r) => y(r.multiple)).attr('r', 4.5)
+    .attr('fill', (r) => BCOL[r.band]).attr('stroke', 'var(--color-panel)').attr('stroke-width', 1.5)
+    .attr('opacity', (r) => (q && !matchQ(r, q) ? 0.18 : 0.92));
+  if (q) dots.filter((r) => matchQ(r, q)).raise().attr('r', 6.5).attr('stroke', 'var(--color-fg)');
+  const tip = document.createElement('div'); tip.className = 'lw-tip'; tip.hidden = true; el.append(tip);
+  const del = d3.Delaunay.from(pts, (r) => x(r.years + jit(r.sno) * 0.7), (r) => y(r.multiple));
+  svg.append('rect').attr('x', m.l).attr('y', m.t).attr('width', W - m.l - m.r).attr('height', H - m.t - m.b).attr('fill', 'transparent')
+    .on('pointermove', (ev) => {
+      const [px, py] = d3.pointer(ev, svg.node());
+      const sx = W / (svg.node().getBoundingClientRect().width || W);
+      const i = del.find(px, py);
+      const r = pts[i];
+      if (!r || Math.hypot(x(r.years + jit(r.sno) * 0.7) - px, y(r.multiple) - py) > 24 * sx) { tip.hidden = true; return; }
+      gtip(el, tip, ev, r);
+    }).on('pointerleave', () => { tip.hidden = true; });
+});
+
+dash.draw('thead', (el) => {
+  const q = S0.q.trim();
+  const what = S0.sort === 'fast' ? 'fastest growth in declared assets' : S0.sort === 'slow' ? 'slowest growth in declared assets' : 'largest declared assets';
+  el.textContent = q ? 'MPs matching "' + q + '"' : 'The 15 MPs with the ' + what;
+});
+dash.draw('mptable', (el) => {
+  const d = dash.data('growth_calc');
+  el.replaceChildren();
+  if (d.status !== 'ok') return;
+  const q = S0.q.trim().toLowerCase();
+  let rows = d.data.slice();
+  if (S0.sort === 'assets') rows.sort((a, b) => a.sno - b.sno);
+  else {
+    rows = rows.filter((r) => r.years >= 5 && r.cagr_pct != null);
+    rows.sort((a, b) => S0.sort === 'fast' ? b.cagr_pct - a.cagr_pct : a.cagr_pct - b.cagr_pct);
+  }
+  const list = q ? rows.filter((r) => matchQ(r, q)).slice(0, 40) : rows.slice(0, 15);
+  if (!list.length) { const tr = document.createElement('tr'); const td = document.createElement('td'); td.colSpan = 10; td.textContent = 'No MP matches that search.'; tr.append(td); el.append(tr); return; }
+  for (const r of list) {
+    const tr = document.createElement('tr');
+    const cell = (v, n) => { const td = document.createElement('td'); if (n) td.className = 'n'; if (v && typeof v === 'object') td.append(v); else td.textContent = v; tr.append(td); return td; };
+    cell(r.sno, 1); cell(r.name, 0); cell(r.constituency + ', ' + r.state, 0); cell(r.party, 0); cell(inr(r.total), 1);
+    if (r.myneta_url && /^https:\/\/myneta\.info\//.test(r.myneta_url)) {
+      const a = document.createElement('a'); a.href = r.myneta_url; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = r.first_label; const td = cell(a, 0); if (r.floor) { const sm = document.createElement('div'); sm.style.color = 'var(--color-fg-muted)'; sm.textContent = 'Start of MyNeta records; earlier contests may exist'; td.append(sm); }
+    } else cell(r.first_label, 0);
+    cell(r.first_total && r.years > 0 ? inr(r.first_total) : '', 1);
+    cell(r.cagr_pct == null ? '' : fmt1(r.cagr_pct), 1);
+    const bs = document.createElement('span'); bs.className = 'lw-band';
+    const bi = document.createElement('i');
+    if (BCOL[r.band]) bi.style.background = BCOL[r.band]; else { bi.style.border = '1.5px solid var(--cds-chart-muted)'; }
+    bs.append(bi, document.createTextNode(r.band)); cell(bs, 0);
+    cell(r.printed_page, 1);
+    el.append(tr);
+  }
+});
+
+for (const s of document.querySelectorAll('#lw-mode')) s.addEventListener('change', () => { S0.mode = s.value; dash.draw('tree'); dash.draw('legend'); });
+for (const s of document.querySelectorAll('#lw-sort')) s.addEventListener('change', () => { S0.sort = s.value; dash.draw('mptable'); dash.draw('thead'); });
+let qt;
+for (const inp of document.querySelectorAll('#lw-q')) inp.addEventListener('input', () => { clearTimeout(qt); qt = setTimeout(() => { S0.q = inp.value; dash.draw('tree'); dash.draw('mptable'); dash.draw('thead'); dash.draw('gscatter'); }, 150); });
+}
+
+</script>
+</body>
+</html>
